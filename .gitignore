@@ -70,3 +70,7 @@ antigravity-resume_task.json
 .antigravity_resume_task.json
 antigravity_resume_task.json
 .antigravity-resume_task.json
+
+# GitMap local runtime SQLite caches
+.gitmap/data/
+.gitmap/
