@@ -866,7 +866,7 @@ When a form has multiple logical sections, use an `<h3>` with border-top:
 ### 13.6 Security — Admin POST Endpoints (🔴 CODE RED)
 
 > **Severity:** 🔴 CODE RED — non-negotiable. Mirrors and extends
-> [Phase 14 §14.5.2](./15-rest-api-conventions.md#1452-security--nonce-verification-for-mutating-routes--code-red)
+> [Phase 14 §14.5.2](./15-rest-api-conventions.md#1452-security-nonce-verification-for-mutating-routes-code-red)
 > for non-REST admin surfaces (`admin-post.php`, `admin-ajax.php`,
 > Settings API, custom `<form>` POSTs).
 

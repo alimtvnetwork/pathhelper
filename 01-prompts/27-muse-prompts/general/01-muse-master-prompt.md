@@ -26,14 +26,14 @@ AGM_GITLAB_INSTALLER_LINUX      = curl -fsSL https://gitlab.com/rup-gitlab/deplo
 AGM_GITLAB_INSTALLER_WINDOWS    = irm https://gitlab.com/rup-gitlab/deploy-antigravity-manager/-/raw/main/install.ps1 | iex
 SEVENZIP_INSTALL_LINUX          = sudo apt-get update && sudo apt-get install -y p7zip-full p7zip-rar
 SEVENZIP_INSTALL_WINDOWS        = winget install --id 7zip.7zip -e --source winget
-GIST_PYTHON_PROMPT              = https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37
-GIST_WORDPRESS_PROMPT           = https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d
-GIST_ELEMENTOR_PROMPT           = https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8
-GIST_FOUNDATION_PROMPT          = https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da
-GIST_MEMORY_PROMPT              = https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316
-GIST_MUSE_GENERAL_PROMPT        = https://gist.github.com/alimtvnetwork/e75dbfc1ff43a8c8f88195f68e96a5f4
-GIST_MUSE_PRIVATE_PROMPT        = https://gist.github.com/alimtvnetwork/4d6e347794cedca220f78c1ad5a7dc35
-GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb
+GIST_PYTHON_PROMPT              = https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37
+GIST_WORDPRESS_PROMPT           = https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d
+GIST_ELEMENTOR_PROMPT           = https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8
+GIST_FOUNDATION_PROMPT          = https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da
+GIST_MEMORY_PROMPT              = https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316
+GIST_MUSE_GENERAL_PROMPT        = https://gist.github.com/karim-california/e75dbfc1ff43a8c8f88195f68e96a5f4
+GIST_MUSE_PRIVATE_PROMPT        = https://gist.github.com/karim-california/4d6e347794cedca220f78c1ad5a7dc35
+GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb
 DEPLOY_SPEC_CANONICAL_PATH      = 01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md
 WORKSPACE_ROOT             = ~/workspace/repos/
 MODE                       = turbo
@@ -210,7 +210,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
      *The installer automatically fetches split archives, verifies SHA-256 integrity, extracts via 7-Zip, installs to `~/.local/bin/gitmap` (or `%USERPROFILE%\.gitmap\bin`), and updates the shell PATH.*
 
      **GitLab Deployment Engine — Mechanism, Operation & Gist Reference:**
-     - **Authoritative Gist Reference:** [`https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)
+     - **Authoritative Gist Reference:** [`https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)
      - **Canonical Local Spec Path:** [`01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md`](../../32-universal-deploy/01-universal-binary-deployment-prompt.md)
      - **What It Does:**
        1. *Zero-Credential Public Distribution:* Produces unauthenticated, high-speed universal one-liner installers (`irm ... | iex` / `curl ... | bash`) returning verified `HTTP 200 OK`.
@@ -916,18 +916,18 @@ Muse operators can inspect and leverage canonical universal prompt gists for mul
 
 | Domain / Purpose | Gist ID | Public URL | Description |
 |---|---|---|---|
-| **Python Universal Prompt** | `fd0953a5f2bfbbc91ae6e3666c5f7c37` | `https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37` | Standard Python automation, CLI, and DRY architecture prompt |
-| **WordPress Universal Prompt** | `11900295ef222d921bd646923fbcff3d` | `https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d` | WordPress plugin, theme, hook, and database standards prompt |
-| **Elementor Universal Prompt** | `9ee32e9568d0afc4ee4c49c86bedb9e8` | `https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8` | Elementor visual widgets, responsive layouts & pixel-perfect loop |
-| **Common Foundation Prompt** | `9fe8c6fb25ab0e409a22e9c2624915da` | `https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da` | Universal coding guidelines, error management, and subagent rules |
-| **AI Memory Digest Prompt** | `faa0881913e4029b36951828418f5316` | `https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316` | Persistent AI memory retrieval, decision logs, and ambiguity rules |
-| **Universal Binary Deployment** | `029a817118a07a7ff270eb1d8b20a6eb` | `https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb` | Unauthenticated zero-credential public installer generation & GitLab distribution |
+| **Python Universal Prompt** | `fd0953a5f2bfbbc91ae6e3666c5f7c37` | `https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37` | Standard Python automation, CLI, and DRY architecture prompt |
+| **WordPress Universal Prompt** | `11900295ef222d921bd646923fbcff3d` | `https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d` | WordPress plugin, theme, hook, and database standards prompt |
+| **Elementor Universal Prompt** | `9ee32e9568d0afc4ee4c49c86bedb9e8` | `https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8` | Elementor visual widgets, responsive layouts & pixel-perfect loop |
+| **Common Foundation Prompt** | `9fe8c6fb25ab0e409a22e9c2624915da` | `https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da` | Universal coding guidelines, error management, and subagent rules |
+| **AI Memory Digest Prompt** | `faa0881913e4029b36951828418f5316` | `https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316` | Persistent AI memory retrieval, decision logs, and ambiguity rules |
+| **Universal Binary Deployment** | `029a817118a07a7ff270eb1d8b20a6eb` | `https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb` | Unauthenticated zero-credential public installer generation & GitLab distribution |
 
 To inspect a gist locally via GitHub CLI:
 ```bash
 gh gist view <gist-id>
 # Or read raw content:
-curl -fsSL https://gist.githubusercontent.com/alimtvnetwork/<gist-id>/raw
+curl -fsSL https://gist.githubusercontent.com/karim-california/<gist-id>/raw
 ```
 
 ---

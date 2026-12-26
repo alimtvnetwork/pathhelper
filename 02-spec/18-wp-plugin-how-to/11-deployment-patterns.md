@@ -139,7 +139,7 @@ Create `scripts/package.sh` in the plugin root:
 set -euo pipefail
 
 PLUGIN_SLUG="plugin-slug"
-VERSION=$(grep -oP "Version:\s*\K[0-9.]+" "${PLUGIN_SLUG}.php")
+VERSION=$(grep -oP "Version:[[:space:]]+\K[0-9.]+" "${PLUGIN_SLUG}.php")
 OUTPUT="${PLUGIN_SLUG}-v${VERSION}.zip"
 
 echo "📦 Packaging ${PLUGIN_SLUG} v${VERSION}..."

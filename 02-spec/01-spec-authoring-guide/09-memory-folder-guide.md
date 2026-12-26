@@ -2,7 +2,7 @@
 
 **Version:** 5.0.0 (7-Domain Lean Architecture)
 **Updated:** 2026-11-25
-**Source of Truth Anchor:** GitHub (`alimtvnetwork/coding-guidelines-v24`)
+**Source of Truth Anchor:** GitHub (`karim-california/coding-guidelines-v24`)
 
 ---
 

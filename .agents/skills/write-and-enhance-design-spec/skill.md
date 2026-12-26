@@ -45,3 +45,21 @@ Activate this skill when:
 3. **Phase 3: Bounded Spec Authoring & Remediation:** Author or patch files in bounded micro-batches with complete tables and closed sets.
 4. **Phase 4: Multi-Theme & Accessibility Verification:** Check all 10 themes and WCAG AA contrast compliance ($4.5:1$ body, $3:1$ large text).
 5. **Phase 5: Blind-AI Completion Gate:** Verify zero vague phrases, pure DOM text mandate, relative paths, lowercase names, and 100% table coverage.
+
+---
+
+## 4. RepoCache Video-to-Design-System Bridge (`Plan 572`, `W09`)
+
+When ingesting UI/UX videos, JSON URL lists, or OneNote `.mht` archives:
+1. Extract via sibling `repo-cache/38-video-knowledge-extractor/run.ps1 extract --mht "<archive.mht>" --out-dir "<out-dir>" --json-out` (never bypass login walls or CAPTCHAs).
+2. Visually inspect unpacked screenshots / scene-diff keyframes alongside every `<NN>-<slug>/README.md` (auto-captions mishear names such as `"IconWar"` -> **`Iconoir`**).
+3. Reconcile every conflict explicitly in an `ADOPTED` vs `BANNED` table against `02-spec/07-design-system/00-universal-ai-contract.md` (`transform: none`, `--ds-brand`, `8px` button radius, `<= 2px` light shadow blur).
+4. Append new numbered cards (`75-`, `76-`, `77-`, ...) additively without deleting `02-*` through `58-*`, and never install third-party skill packs.
+
+### V2 Delta Extraction Workflow (`Plan 580`)
+When updating an existing archive (e.g., `<downloads>/v2/UI UX/UI UX.mht`):
+1. Unpack MHT safely with `--no-download` into `extracted/`.
+2. Run targeted `--url ...` extraction ONLY on new/retry rows lacking embedded cues into `extracted-delta/` (`--max-frames 12`).
+3. Read every new `<NN>-<slug>/README.md` + inspect keyframes to catch auto-caption errors (`"Gist"` -> `Geist`, `"3 sons"` -> `3 suns`, `"roll status"` -> `role="status"`).
+4. Copy curated visual examples into `02-spec/07-design-system/assets/v2-examples/` using lowercase kebab-case names.
+5. Update `76-notifications-visibility-toast-timer-and-inline-alerts.md` / `77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md` and `00-universal-ai-contract.md`.

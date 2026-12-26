@@ -628,9 +628,9 @@ When tasked with auditing, reviewing, or fixing coding guidelines across a codeb
      ```bash
      python 03-ai-scripts/05-guideline-autofixer.py <target-dir>
      python 03-ai-scripts/08-naming-autofixer.py <target-dir>
-     python 03-ai-scripts/04-newline-fixer.py <target-dir>
      python 03-ai-scripts/07-relative-path-fixer.py <target-dir>
      ```
+   - **Automatic LF Rule:** Do NOT run `04-newline-fixer.py` after routine edits (enforced automatically by Git, `.gitattributes`, `.editorconfig`, IDE `"files.eol": "\n"`, and `gitmap cpf/cbf/cfr/cpc`; reserve `04-newline-fixer.py` strictly for one-time legacy migration).
 2. **Step 2: Run Linters for Violations:**
    - Execute `python linter-scripts/validate-guidelines.py` and `python linter-scripts/check-boolean-guidelines.py` to identify remaining violations.
 3. **Step 3: Sequential Manual Fixes (Bounded Micro-Tasks):**

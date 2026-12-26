@@ -14,7 +14,7 @@ Fill `Context` with five labeled lines: Who, Current, Desired, Why now, Done whe
 
 `Testing plan` is a table with columns Layer, What, Count.
 
-`Files` is a table with columns File, Change. Paths start at the repo root. No drive letters. No `file:///` URIs.
+`Files` is a table with columns File, Change. Paths start at the repo root. No drive letters. No `file:` + `///` URIs.
 
 `Out of scope` and `Do not touch` each contain at least one bullet.
 

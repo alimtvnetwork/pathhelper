@@ -41,7 +41,7 @@ Cross-stack error handling architecture spanning React → Go → Delegated Serv
 |---|------|---------|
 | 01 | [01-error-handling-reference.md](./02-error-handling-reference.md) | Cross-stack 3-tier error flow architecture |
 | 02 | [02-go-delegation-fix.md](./03-go-delegation-fix.md) | DelegatedRequestServer implementation pattern |
-| 03 | [03-notification-colors.md](./04-notification-colors.md) | Toast/notification color tokens & error code mapping |
+| 03 | [04-notification-colors.md](./04-notification-colors.md) | Notification color themes, stacked deck gestures, 8-category Split-DB tree & Error Modal integration |
 | — | 99-consistency-report.md | — |
 
 ### Subfolders

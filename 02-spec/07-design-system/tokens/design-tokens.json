@@ -27,7 +27,7 @@
         "hoverTintDarkish": "rgba(15, 23, 42, 0.05)",
         "hoverBorder": "rgba(99, 102, 241, 0.40)",
         "shadowResting": "0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05)",
-        "shadowHover": "0 20px 40px -15px rgba(15, 23, 42, 0.12)"
+        "shadowHover": "0 1px 2px rgba(19, 32, 27, 0.12)"
       }
     },
     "darkObsidianNavy": {
@@ -98,8 +98,8 @@
     }
   },
   "typography": {
-    "fontFamilyHeading": "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-    "fontFamilyBody": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+    "fontFamilyHeading": "'Ubuntu', 'Plus Jakarta Sans', 'Inter', sans-serif",
+    "fontFamilyBody": "'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
     "fontFamilyMono": "'JetBrains Mono', 'Fira Code', monospace",
     "scale": {
       "hero": "clamp(2.5rem, 5vw, 4.5rem)",
@@ -109,7 +109,7 @@
       "bodyLarge": "1.125rem",
       "bodyBase": "1rem",
       "caption": "0.875rem",
-      "tiny": "0.75rem"
+      "floor": "13px"
     },
     "weights": {
       "regular": 400,
@@ -134,5 +134,18 @@
     "durationFast": "150ms",
     "durationNormal": "300ms",
     "durationSlow": "500ms"
+  },
+  "tokens46to64": {
+    "highlightYellow": "#ffda46",
+    "highlightInk": "#181208",
+    "mindmapNode": "#f8fafc",
+    "mindmapNodeBorder": "#e2e8f0",
+    "mindmapCanvas": "#0d0e12",
+    "durUi": "300ms",
+    "type13": "13px",
+    "type16": "16px",
+    "type20": "20px",
+    "typeCard": "24px",
+    "type30": "30px"
   }
 }

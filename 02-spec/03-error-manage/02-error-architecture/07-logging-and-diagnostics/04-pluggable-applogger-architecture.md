@@ -1,196 +1,213 @@
-# Specification: `applogger` Pluggable Logger Architecture
+# Specification: `applogger` Pluggable Logger, Driver Registry & `Chainer` Architecture
 
-**Version:** 3.3.0
-**Status:** Draft Specification (Pending Review)
-**Package:** `04-code/golang/pkg/applogger`
-**Reference Implementations:** `D:\work\03-aukgo\core\coreinterface\loggerinf\` (`Logger`, `StandardLogger`, `BasePersistentLogger`)
+- **Version:** `4.0.0`
+- **Status:** `Active (Production-Ready)`
+- **Package:** `04-code/golang/pkg/applogger`
+- **Reference Implementations:** [`types.go`](../../../../../04-code/golang/pkg/applogger/types.go), [`interfaces.go`](../../../../../04-code/golang/pkg/applogger/interfaces.go), [`registry.go`](../../../../../04-code/golang/pkg/applogger/registry.go), [`chain.go`](../../../../../04-code/golang/pkg/applogger/chain.go), [`zap_bridge.go`](../../../../../04-code/golang/pkg/applogger/zap_bridge.go), [`sqlite_repository.go`](../../../../../04-code/golang/pkg/applogger/sqlite_repository.go)
 
 ---
 
 ## 1. Executive Summary & Design Goals
 
-Logging requirements differ across development, test, and production environments:
-- **Local Development:** Colored terminal stdout logs with instant stack traces.
-- **Enterprise Services:** High-throughput JSON logs delegated to **Uber Zap** (`go.uber.org/zap`).
-- **CLI & Embedded Agents:** Local file system logs (rotating `.log` files) or local **SQLite database** audit trails (`logs` table).
-
-The **`applogger`** package defines a clean, decoupled logger interface that enables swapping logging backends (Console, File, SQLite, Uber Zap, or Composite) through configuration without changing application code.
+Logging topologies vary across local CLI workflows, automated test harnesses, SQLite Split-DB audit ledgers, and high-throughput production services:
+- **Zero Bare `error` Sovereignty:** Every sink, repository, logger, and chain lifecycle contract returns `*appfault.AppError` or centralized `result.Wrap[T]` aliases (`LoggerResult`, `ChainerResult`, `SinkResult`, `FileSinkResult`, `SqliteSinkResult`, `DriverTypeResult`) defined in `types.go`.
+- **Fluent Options & Builder Ergonomics:** Callers configure loggers via functional `OptionFunc` helpers (`applogger.New(WithMinLevel(...), WithFilePath(...))`) or fluent `NewConfigBuilder()`.
+- **Open-Closed Driver Registry:** `RegisterDriver` and `RegisterNamedDriver` allow external packages (`otlp`, `loki`, `syslog`, `ringbuffer`) to register `SinkFactoryFunc` builders without modifying `config.go`.
+- **Multi-Logger `Chainer` Fan-Out:** `NewChain(loggers ...Logger)` composes arbitrary `Logger` instances with per-node `minLevel` thresholds and `EntryFilterFunc` predicates, capturing caller frames once and merging `Sync()` / `Close()` faults losslessly via `appfault.Merge`.
 
 ---
 
-## 2. Core Interface Contracts
+## 2. Architecture Topology & `AppLog` Schema
+
+```mermaid
+flowchart TD
+    Caller["Application / CLI / Service Caller"] --> Factory["New(opts...) / NewConfigBuilder()"]
+    Factory --> Registry["ResolveDriverSink (Thread-Safe Map Registry)"]
+    Registry --> Console["ConsoleSink (Text / JSON)"]
+    Registry --> File["FileSink (fileutil.OpenFile)"]
+    Registry --> Sqlite["SqliteSink -> LogRepositorier (AppLog)"]
+    Registry --> Slog["SlogSink (log/slog Handler)"]
+    Registry --> Zap["ZapAdapter + NewZapBridge"]
+    Registry --> Memory["MemorySink / NoopSink / CompositeSink"]
+    Caller --> Chainer["NewChain(loggers...) -> Chainer"]
+    Chainer --> FanOut["Single-Caller Filtered Multi-Logger Fan-Out"]
+    FanOut --> Merge["Sync() / Close() -> appfault.Merge (*appfault.AppError)"]
+```
+
+```mermaid
+erDiagram
+    AppLog {
+        INTEGER AppLogId PK
+        TEXT CreatedAt
+        TEXT Level
+        TEXT Message
+        TEXT Caller
+        TEXT FieldsJson
+        TEXT StackTrace
+    }
+```
+
+---
+
+## 3. Centralized Domain Types & Result Envelopes (`types.go`)
+
+All generic `result.Wrap[T]` instantiations, callback signatures, and compatibility aliases live in [`types.go`](../../../../../04-code/golang/pkg/applogger/types.go):
 
 ```go
 package applogger
 
 import (
 	"coding-guidelines/common/pkg/appfault"
-	"coding-guidelines/common/pkg/appfaults"
+	"coding-guidelines/common/pkg/enum/logleveltype"
+	"coding-guidelines/common/pkg/result"
 )
 
-// Logger is the unified logging contract.
-type Logger interface {
-	// Level-based logging (PascalCase names: Debug, Info, Warn, Error, Fatal)
-	Debug(args ...any)
-	Info(args ...any)
-	Warn(args ...any)
-	Error(args ...any)
-	Fatal(args ...any)
+type (
+	LogLevel = logleveltype.Variant
 
-	// Formatted logging
-	Debugf(format string, args ...any)
-	Infof(format string, args ...any)
-	Warnf(format string, args ...any)
-	Errorf(format string, args ...any)
-	Fatalf(format string, args ...any)
+	LogEntry struct {
+		Timestamp string              `json:"timestamp,omitempty" yaml:"timestamp,omitempty"`
+		Level     LogLevel            `json:"level,omitempty" yaml:"level,omitempty"`
+		Message   string              `json:"message,omitempty" yaml:"message,omitempty"`
+		Fields    appfault.ContextMap `json:"fields,omitempty" yaml:"fields,omitempty"`
+		Caller    string              `json:"caller,omitempty" yaml:"caller,omitempty"`
+		Stack     string              `json:"stack,omitempty" yaml:"stack,omitempty"`
+	}
 
-	// Structured Error & Fault Collection Logging
-	LogError(err *appfault.AppError)
-	LogFaults(faults *appfaults.Collection)
+	LoggerResult     = result.Wrap[Logger]
+	ChainerResult    = result.Wrap[Chainer]
+	SinkResult       = result.Wrap[SinkWriter]
+	FileSinkResult   = result.Wrap[*FileSink]
+	SqliteSinkResult = result.Wrap[*SqliteSink]
+	DriverTypeResult = result.Wrap[DriverType]
 
-	// Context & Field Enrichment
-	WithContext(key string, val any) Logger
-	WithFields(fields map[string]any) Logger
+	OptionFunc      func(cfg *Config)
+	EntryFormatter  func(entry LogEntry) string
+	EntryFilterFunc func(entry LogEntry) bool
+	FaultHookFunc   func(err *appfault.AppError)
+	SinkFactoryFunc func(cfg Config) SinkResult
 
-	// Sink Lifecycle
-	Sync() error
-	Close() error
-}
-```
-
----
-
-## 3. Log Sink / Driver Architecture
-
-The logger delegates log dispatching to one or more pluggable **Sinks** (`LogSink`):
-
-```go
-// LogEntry represents a structured log event payload.
-type LogEntry struct {
-	Timestamp string              `json:"Timestamp" yaml:"Timestamp"`
-	Level     LogLevel            `json:"Level" yaml:"Level"`
-	Message   string              `json:"Message" yaml:"Message"`
-	Fields    appfault.ContextMap `json:"Fields,omitempty" yaml:"Fields,omitempty"`
-	Caller    string              `json:"Caller,omitempty" yaml:"Caller,omitempty"`
-	Stack     string              `json:"Stack,omitempty" yaml:"Stack,omitempty"`
-}
-
-// LogSink defines the driver interface for persistent destinations.
-type LogSink interface {
-	WriteEntry(entry LogEntry) error
-	Sync() error
-	Close() error
-}
-```
-
----
-
-## 4. Built-in Sinks & Adapters
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      applogger.Logger                       │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-            ┌──────────────────┼──────────────────┐
-            ▼                  ▼                  ▼
-   ┌─────────────────┐ ┌───────────────┐ ┌─────────────────┐
-   │   ConsoleSink   │ │   FileSink    │ │   SQLiteSink    │
-   │ (Stdout/JSON)   │ │  (Rotated)    │ │ (.db / table)   │
-   └─────────────────┘ └───────────────┘ └─────────────────┘
-            │                                     │
-            ▼                                     ▼
-   ┌─────────────────┐                   ┌─────────────────┐
-   │   ZapAdapter    │                   │  CompositeSink  │
-   │  (Uber Zap API) │                   │(Multi-Broadcast)│
-   └─────────────────┘                   └─────────────────┘
-```
-
-### 4.1 ConsoleSink (Terminal / Stdout)
-
-- Prints human-readable colored output during CLI operations or structured JSON when `UseJSON = true`.
-
-### 4.2 FileSink (Filesystem Log Files)
-
-- Writes log entries sequentially to a specified log file path (e.g. `tmp/logs/app.log`).
-- Supports automatic size-based rotation and header flushing.
-
-### 4.3 SQLiteSink (SQLite Database Audit Trail)
-
-- Writes structured entries to a local or embedded SQLite database table (`app_logs`):
-  ```sql
-  CREATE TABLE IF NOT EXISTS app_logs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      timestamp TEXT NOT NULL,
-      level TEXT NOT NULL,
-      message TEXT NOT NULL,
-      caller TEXT,
-      fields_json TEXT,
-      stack_trace TEXT
-  );
-  ```
-
-### 4.4 ZapAdapter (Uber Zap Integration)
-
-- Adapts any existing `*zap.Logger` or `*zap.SugaredLogger` instance so enterprise teams using Zap can use `applogger.Logger` without rewriting their logging pipeline.
-
-### 4.5 CompositeSink (Multi-Destination Broadcaster)
-
-- Fan-outs every log entry to multiple configured sinks simultaneously (e.g., Console for dev output + SQLite for auditing + File for backup).
-
----
-
-## 5. Logger Factory & Configuration
-
-```go
-// DriverType selects the backend implementation.
-type DriverType byte
-
-const (
-	DriverConsole DriverType = iota
-	DriverFile
-	DriverSQLite
-	DriverZap
-	DriverComposite
+	LogSink     = SinkWriter
+	LogSinker   = SinkWriter
+	LoggerChain = Chainer
 )
-
-// Config configures the logger instance.
-type Config struct {
-	MinLevel      LogLevel
-	Driver        DriverType
-	FilePath      string            // Required for DriverFile
-	SQLitePath    string            // Required for DriverSQLite (e.g. "tmp/logs.db")
-	ZapLogger     any               // Optional *zap.Logger for DriverZap
-	Sinks         []LogSink         // For DriverComposite
-	IsStackTrace  bool
-	UseJSON       bool
-}
-
-// New constructs a Logger using the requested configuration and sink driver.
-func New(cfg Config) (Logger, error)
-
-// Default returns a standard Console logger at Info level.
-func Default() Logger
 ```
 
 ---
 
-## 6. Integration with `appfault` and `appfaults`
+## 4. Sovereign `-er` Interface Contracts (`interfaces.go`)
 
-1. **Logging Single AppError:**
-   ```go
-   log := applogger.Default()
-   err := appfault.New(errtype.Database, "connection timeout").WithOp("db.connect")
-   log.LogError(err)
-   ```
-2. **Logging Error Collections:**
-   ```go
-   faults := appfaults.New()
-   faults.Add(err1).Add(err2)
-   log.LogFaults(faults)
-   ```
-3. **Fluent Fault Dispatch:**
-   ```go
-   // AppFaults can also dispatch directly to a Logger
-   faults.LogTo(logger)
-   ```
+Every Go interface in `applogger` adheres to the `-er` naming rule enforced by `linter-scripts/check-interface-naming.py` and returns `*appfault.AppError` instead of bare `error`:
+
+```go
+type (
+	SinkWriter interface {
+		WriteEntry(entry LogEntry) *appfault.AppError
+		Sync() *appfault.AppError
+		Close() *appfault.AppError
+	}
+
+	Logger interface {
+		Debug(args ...any) Logger
+		Info(args ...any) Logger
+		Warn(args ...any) Logger
+		Error(args ...any) Logger
+		Fatal(args ...any) Logger
+		Debugf(format string, args ...any) Logger
+		Infof(format string, args ...any) Logger
+		Warnf(format string, args ...any) Logger
+		Errorf(format string, args ...any) Logger
+		Fatalf(format string, args ...any) Logger
+		LogEntry(entry LogEntry) Logger
+		LogError(err *appfault.AppError) Logger
+		LogFaults(faults *appfaults.Collection) Logger
+		WithField(key string, val any) Logger
+		WithContext(key string, val any) Logger
+		WithFields(fields map[string]any) Logger
+		WithOp(op string) Logger
+		WithComponent(component string) Logger
+		WithFault(err *appfault.AppError) Logger
+		WithLevel(minLevel LogLevel) Logger
+		Clone() Logger
+		Level() LogLevel
+		IsLevelEnabled(lvl LogLevel) bool
+		Sync() *appfault.AppError
+		Close() *appfault.AppError
+	}
+
+	Chainer interface {
+		Logger
+		Add(logger Logger) Chainer
+		AddAll(loggers ...Logger) Chainer
+		AddWithMinLevel(logger Logger, minLevel LogLevel) Chainer
+		AddWithFilter(logger Logger, filter EntryFilterFunc) Chainer
+		WithFilter(filter EntryFilterFunc) Chainer
+		Len() int
+		Loggers() []Logger
+	}
+
+	LogRepositorier interface {
+		InitSchema() *appfault.AppError
+		InsertEntry(entry LogEntry) *appfault.AppError
+		Close() *appfault.AppError
+	}
+)
+```
+
+---
+
+## 5. `DriverType` Enum & Pluggable Driver Registry
+
+### 5.1 `DriverType` (`byte` + `iota` Sentinel)
+
+`DriverInvalid DriverType = 0` prevents uninitialized configs from silently masquerading as valid drivers:
+- `DriverInvalid` (`0`)
+- `DriverConsole`, `DriverJson`, `DriverFile`, `DriverSqlite`, `DriverSlog`, `DriverZap`, `DriverMemory`, `DriverNoop`, `DriverComposite`, `DriverCustom`
+- Methods & utilities: `Name()`, `String()`, `IsValid()`, `IsInvalid()`, `All()`, `Values()`, `AllDriverTypes()`, `DriverTypeValues()`, `ParseDriverType(raw string) DriverTypeResult`, `MarshalJSON()`, and `UnmarshalJSON()`.
+
+### 5.2 Built-In Sinks, `LogRepositorier` & `NewZapBridge`
+
+| Component | Responsibility | Error Sovereignty |
+| :--- | :--- | :--- |
+| **`ConsoleSink`** | Writes formatted text or JSON (`IsJsonFormat`) to `io.Writer` using `appfault.Newline`. | Wraps serialization/write faults via `appfault.Wrap`. |
+| **`FileSink`** | Opens append-only log files via `fileutil.OpenFile` (`FileSinkResult`). | Includes target `filePath` in all `WriteEntry`/`Sync`/`Close` faults. |
+| **`SqliteLogRepository` & `SqliteSink`** | Encapsulates all `AppLog` DDL and parameterized `INSERT` statements behind `LogRepositorier`. | Zero raw SQL in `SqliteSink`; zero ignored `json.Marshal` or `db.Exec` errors. |
+| **`SlogSink`** | Bridges `LogEntry` fields, caller, and stack into Go `log/slog.Handler`. | Wraps handler errors with `errtype.IO`. |
+| **`ZapAdapter` & `NewZapBridge`** | `ZapLogger.Sync()` returns `*appfault.AppError`; `NewZapBridge` / `WithExternalZap` wraps external `Sync() error` at first contact. | Eliminates bare `error` and banned `Interface` suffixes. |
+| **`MemorySink` & `NoopSink`** | Bounded thread-safe capture (`Entries()`, `Reset()`) for deterministic tests and zero-op silent logging. | Nil-safe and allocation-controlled. |
+| **`CompositeSink`** | Broadcasts entries to multiple `SinkWriter` targets. | Aggregates all `WriteEntry`/`Sync`/`Close` faults via `appfault.Merge`. |
+
+---
+
+## 6. Fluent Construction, Context Propagation & Multi-Logger `Chainer`
+
+### 6.1 Functional Options & `ConfigBuilder`
+
+```go
+loggerRes := applogger.New(
+	applogger.WithMinLevel(applogger.LevelDebug),
+	applogger.WithFilePath("logs/service.log"),
+	applogger.WithStackTraceEnabled(),
+	applogger.WithFaultHook(func(err *appfault.AppError) {
+		// Handle sink write failure without swallowing
+	}),
+)
+```
+
+### 6.2 `ContextKeyType` Propagation
+
+`ContextKeyType` (`byte` enum: `RequestIdKey`, `TraceIdKey`, `UserIdKey`, `OperationKey`, `ComponentKey`) pairs with `WithContextValue(ctx, key, val)` and `FromContext(ctx, logger)` to enrich child loggers immutably without mutating parent instances.
+
+### 6.3 Multi-Logger `Chainer` (`NewChain`)
+
+```go
+chain := applogger.NewChain(consoleInfoLogger, fileDebugLogger).
+	AddWithMinLevel(sqliteAuditLogger, applogger.LevelError).
+	WithFilter(func(entry applogger.LogEntry) bool {
+		return entry.Message != ""
+	})
+
+chain.WithComponent("sync-engine").Info("mirror completed")
+syncFault := chain.Sync()   // *appfault.AppError merged across all child loggers
+closeFault := chain.Close() // preserves FirstErrorStackTrace, LoopCount & StackTraceHistory
+```

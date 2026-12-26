@@ -267,7 +267,7 @@ add_to_path() {
 
     if [[ -z "$profile" ]]; then
         echo "  !! Could not detect shell profile. Add manually:"
-        echo "     export PATH=\"$dir:\$PATH\""
+        echo "     export PATH=\"${dir}:\$PATH\""
         return
     fi
 
@@ -279,7 +279,7 @@ add_to_path() {
     if [[ "$shell_name" == "fish" ]]; then
         echo "set -gx PATH \"$dir\" \$PATH" >> "$profile"
     else
-        echo "export PATH=\"$dir:\$PATH\"" >> "$profile"
+        echo "export PATH=\"${dir}:\$PATH\"" >> "$profile"
     fi
 
     echo "  Added $dir to $profile"

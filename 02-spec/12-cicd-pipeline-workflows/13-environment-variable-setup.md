@@ -158,20 +158,20 @@ The tool maintains an `env-registry.json` file to track all managed variables:
   "variables": [
     {
       "key": "<TOOL>_HOME",
-      "value": "E:\\<tool>",
+      "value": "<install-dir>/<tool>",
       "createdAt": "2026-04-09T14:30:00Z",
       "platforms": ["registry", "powershell-profile", "git-bash"]
     },
     {
       "key": "<TOOL>_DATA",
-      "value": "E:\\<tool>\\data",
+      "value": "<install-dir>/<tool>/data",
       "createdAt": "2026-04-09T14:30:00Z",
       "platforms": ["registry", "powershell-profile"]
     }
   ],
   "pathEntries": [
     {
-      "directory": "E:\\<tool>",
+      "directory": "<install-dir>/<tool>",
       "createdAt": "2026-04-09T14:30:00Z"
     }
   ]
@@ -253,7 +253,7 @@ $ <tool> env remove EDITOR
     [-] Git Bash profile
 
   To deactivate in this session:
-    Remove-Item Env:\EDITOR
+    Remove-Item Env:EDITOR
 ```
 
 ---

@@ -5,7 +5,7 @@
 **Created:** 2026-05-06
 **Status:** Authoritative (spec-only, per plan §Mode)
 **Resolves:** Phase 9 of the Backup-Nodes initiative — wire surface for everything sealed in Phase 8.
-**Depends on:** [`05-auth-and-2fa.md`](./05-auth-and-2fa.md) §S2S, [`06-core-api-endpoints.md`](./06-core-api-endpoints.md) §1, [`08-error-contract.md`](./08-error-contract.md), [`13-error-codes.md`](./13-error-codes.md), [`15-tunable-constants.md`](./15-tunable-constants.md), [`18-backup-nodes.md`](./18-backup-nodes.md), [`19-incremental-backup-sync.md`](./19-incremental-backup-sync.md), [`20-backup-encryption-and-keys.md`](./20-backup-encryption-and-keys.md).
+**Depends on:** [`05-auth-and-2fa.md`](./06-auth-and-2fa.md) §S2S, [`06-core-api-endpoints.md`](./07-core-api-endpoints.md) §1, [`08-error-contract.md`](./09-error-contract.md), [`13-error-codes.md`](./14-error-codes.md), [`15-tunable-constants.md`](./16-tunable-constants.md), [`18-backup-nodes.md`](./19-backup-nodes.md), [`19-incremental-backup-sync.md`](./20-incremental-backup-sync.md), [`20-backup-encryption-and-keys.md`](./21-backup-encryption-and-keys.md).
 
 ---
 

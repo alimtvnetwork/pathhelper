@@ -41,6 +41,10 @@ Everything in this folder is **end-user-facing**. If a non-developer can't follo
 | 02 | [03-runner-contract.md](./03-runner-contract.md) | Root `run.sh` / `run.ps1` sub-command surface (`<no args>`, `slides`, `lint`) |
 | 03 | [04-release-pipeline.md](./04-release-pipeline.md) | Which artifacts the GitHub Release publishes and their naming |
 | 04 | [05-install-config.md](./05-install-config.md) | Schema and defaults for `install-config.json` |
+| 05 | [06-fix-repo-forwarding.md](./06-fix-repo-forwarding.md) | Byte-for-byte CLI argument forwarding contract for `fix-repo` via `run.{ps1,sh}` |
+| 06 | [07-universal-run-config-and-self-healing-runner.md](./07-universal-run-config-and-self-healing-runner.md) | `run.config.json`, `local-install.{ps1,sh}`, auto-rerun, CPU scaling & `--lowmem` |
+| 07 | [08-dual-provider-distribution-and-folder-hosting.md](./08-dual-provider-distribution-and-folder-hosting.md) | GitHub Releases + GitLab raw Mode A/B, `9.5 GB` rollover, REST push & `200` gate |
+| 08 | [09-fleet-config-and-binary-sync-protocol.md](./09-fleet-config-and-binary-sync-protocol.md) | Tool-agnostic Fleet sync, `ConfigBundle` ZIP verify & optional GitMap fast path |
 
 ---
 

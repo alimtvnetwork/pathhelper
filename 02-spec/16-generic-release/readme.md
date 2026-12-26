@@ -40,13 +40,17 @@ a complete release pipeline from scratch without ambiguity.
 | File | Topic |
 |------|-------|
 | [02-cross-compilation.md](02-cross-compilation.md) | Building static binaries for 6+ platform targets |
-| [05-release-pipeline.md](../12-cicd-pipeline-workflows/05-release-pipeline.md) | CI/CD workflow structure, triggers, and stages |
+| [03-release-pipeline.md](./03-release-pipeline.md) | CI/CD workflow structure, triggers, and stages (companion: [../12-cicd-pipeline-workflows/05-release-pipeline.md](../12-cicd-pipeline-workflows/05-release-pipeline.md)) |
 | [04-install-scripts.md](04-install-scripts.md) | Generating version-pinned PowerShell and Bash installers |
 | [05-checksums-verification.md](05-checksums-verification.md) | SHA-256 checksum generation and verification |
 | [06-release-assets.md](06-release-assets.md) | Asset naming, compression, and packaging conventions |
 | [07-release-metadata.md](07-release-metadata.md) | Version resolution, tagging, and changelog extraction |
 | [08-known-issues-and-fixes.md](08-known-issues-and-fixes.md) | Post-mortem catalog: every release-pipeline failure with root cause, fix, and prevention rule |
 | [09-version-pinned-release-installers.md](09-version-pinned-release-installers.md) | **Authoritative contract** for the per-release `install.sh` / `install.ps1` assets — spec-first ordering, embedded version, no "latest" probe |
+| [10-polyglot-targets-and-multi-binary-bundling.md](./10-polyglot-targets-and-multi-binary-bundling.md) | Go, Rust/Tauri, npm/Vite, Python `zipapp`/asset embedding, Downloads ZIP & Linux CI caching |
+| [11-gitlab-raw-chunked-release-channel.md](./11-gitlab-raw-chunked-release-channel.md) | End-to-end GitLab raw chunked distribution workflow + runnable dual-end Python scripts |
+| [12-release-governance-hygiene-and-readme-sync.md](./12-release-governance-hygiene-and-readme-sync.md) | `main` vs `beta` release governance, `@aukgit` attribution & `README.{md,_EN.md}` sync |
+| [13-smart-build-concurrency-and-host-execution.md](./13-smart-build-concurrency-and-host-execution.md) | Host-native vs. Docker Rust build trade-offs, cross-process build lock, CPU/RAM worker scaling & Python builder API |
 
 ---
 
@@ -74,7 +78,7 @@ checksums, install scripts, and metadata into the final GitHub Release.
   fully static executables with no runtime dependencies.
 - **Deterministic builds** — identical source + identical toolchain =
   identical output. Lock dependency versions via lock files.
-- **Strict Relative Git Paths Only** — all file paths, markdown links, release notes, changelog entries, manifests, and release documentation MUST strictly use relative Git paths (e.g. `02-spec/...`, `cmd/...`). There is a TOTAL BAN on absolute filesystem paths (`/absolute/...`, `C:\...`) and `file:///` URIs across all release pages, changelogs, and release assets.
+- **Strict Relative Git Paths Only** — all file paths, markdown links, release notes, changelog entries, manifests, and release documentation MUST strictly use relative Git paths (e.g. `02-spec/...`, `cmd/...`). There is a TOTAL BAN on absolute filesystem paths (`/absolute/...`, `<drive>:/...`) and `file:` URIs across all release pages, changelogs, and release assets.
 
 ## Placeholders
 

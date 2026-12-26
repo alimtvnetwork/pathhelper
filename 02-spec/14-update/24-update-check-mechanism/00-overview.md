@@ -5,7 +5,7 @@
 > **Status:** Active
 > **AI Confidence:** Production-Ready
 > **Ambiguity:** None
-> **Parent:** [02-spec/14-update/00-overview.md](../00-overview.md)
+> **Parent:** [02-spec/14-update/readme.md](../readme.md)
 
 ---
 
@@ -14,8 +14,8 @@
 Defines the **non-blocking, parallel, status-script-driven** update-check
 mechanism for every CLI in the Riseup Asia stack. This is the **detection**
 half of the update lifecycle. The **application** half (rename-first deploy,
-handoff, cleanup) is already covered by `01-self-update-overview.md` through
-`07-console-safe-handoff.md` in the parent folder.
+handoff, cleanup) is already covered by `02-self-update-overview.md` through
+`08-console-safe-handoff.md` in the parent folder.
 
 This is **not a cron job**. There is no daemon, no scheduled task, no
 background service. Every check is initiated by the CLI itself, gated by
@@ -78,10 +78,10 @@ detached process so the user is never blocked.
 
 | Reference | Location |
 |-----------|----------|
-| Self-update (apply phase) | [../01-self-update-overview.md](../01-self-update-overview.md) |
-| Install script contract | [../18-install-scripts.md](../18-install-scripts.md) |
-| Version-pinned installers | [../../16-generic-release/08-version-pinned-release-installers.md](../../16-generic-release/08-version-pinned-release-installers.md) |
-| Seedable config (where settings live) | [../../06-seedable-config-architecture/00-overview.md](../../06-seedable-config-architecture/00-overview.md) |
+| Self-update (apply phase) | [../02-self-update-overview.md](../02-self-update-overview.md) |
+| Install script contract | [../19-install-scripts.md](../19-install-scripts.md) |
+| Version-pinned installers | [../../16-generic-release/09-version-pinned-release-installers.md](../../16-generic-release/09-version-pinned-release-installers.md) |
+| Seedable config (where settings live) | [../../06-seedable-config-architecture/readme.md](../../06-seedable-config-architecture/readme.md) |
 | Local SQLite store | [../../13-generic-cli/10-database.md](../../13-generic-cli/10-database.md) |
 
 ---

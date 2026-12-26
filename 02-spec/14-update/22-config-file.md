@@ -100,7 +100,7 @@ func ConfigPath() string {
 
 ```json
 {
-  "deployPath": "E:\\bin-run",
+  "deployPath": "<install-dir>/bin-run",
   "repoPath": "<repo-root>",
   "updateChannel": "stable",
   "checkUpdatesOnStart": false,

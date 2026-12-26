@@ -8,7 +8,7 @@
 > **Status:** Active
 > **AI Confidence:** Production-Ready
 > **Ambiguity:** None
-> **Parent:** [02-spec/14-update/01-index.md](../01-index.md)
+> **Parent:** [02-spec/14-update/readme.md](../readme.md)
 
 ---
 
@@ -84,7 +84,7 @@ detached process so the user is never blocked.
 | Self-update (apply phase) | [../02-self-update-overview.md](../02-self-update-overview.md) |
 | Install script contract | [../19-install-scripts.md](../19-install-scripts.md) |
 | Version-pinned installers | [../../16-generic-release/09-version-pinned-release-installers.md](../../16-generic-release/09-version-pinned-release-installers.md) |
-| Seedable config (where settings live) | [../../06-seedable-config-architecture/01-index.md](../../06-seedable-config-architecture/01-index.md) |
+| Seedable config (where settings live) | [../../06-seedable-config-architecture/readme.md](../../06-seedable-config-architecture/readme.md) |
 | Local SQLite store | [../../13-generic-cli/10-database.md](../../13-generic-cli/10-database.md) |
 
 ---

@@ -18,15 +18,4 @@ Source prompt: `01-prompts/03-read-write/03-read-memory-latest.md`
 
 ## Goal
 
-Load the project's identity, specifications, conventions, active plans, recent git commit history, and Root Cause Analysis.
-
-## Canonical Connected Memory Projects
-
-- `lara-publishing` (`D:/work/lara-publishing`)
-- `cat-my` (`D:/work/cat-my`)
-- `wp-exam` (`D:/work/wp-exam`)
-- `gitmap` (`D:/work/gitmap`)
-- `Antigravity-Manager` (`D:/work/Antigravity-Manager`)
-- `setup` (`D:/work/lxdc/setup`)
-- `repo-cache` (`D:/work/repo-cache`)
-- `lara-quick-public` (`D:/work/lara-quick-public`)
+Load the project's identity, specifications, coding-guideline mirrors (`.ai-memory/coding-guidelines.md`, `.cursorrules`, `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md`), `.ai-memory/learned/` (including session `*chat-history*` ledgers with user prompts, short discussion/responses, and files read/modified per task), active plans, recent git commit history, and Root Cause Analysis.

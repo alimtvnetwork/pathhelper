@@ -27,7 +27,7 @@ Fresh Muse AI Session
 
 ### 2. Which Variant to Choose
 
-- **Private Variant (`private/`):** For MD ALIM UL KARIM (`alimtvnetwork`). Pre-filled with identity, named repository scope, GMT+8 display timezone, `go-email-reader` setup, Literally / Letterly title convention, and standing rules.
+- **Private Variant (`private/`):** For MD ALIM UL KARIM (`karim-california`). Pre-filled with identity, named repository scope, GMT+8 display timezone, `go-email-reader` setup, Literally / Letterly title convention, and standing rules.
 - **General Variant (`general/`):** For any other operator. All personal details are replaced with bracketed placeholders (`<your-github-org>`, `[your-guidelines-repo]`, `[your-primary-cli-repo]`) to fill in before first use.
 
 ---
@@ -114,7 +114,7 @@ GitMap supports both public zero-credential deployment via GitLab raw distributi
 - **Private Repository Source Build:**
   1. Establish GitHub authentication (`gh auth login` / SSH key).
   2. Ensure Golang is installed on the host machine (`go version`, Go 1.24+).
-  3. Clone the private GitMap repository (`git clone git@github.com:alimtvnetwork/gitmap-v28.git ~/workspace/repos/gitmap-v28`).
+  3. Clone the private GitMap repository (`git clone git@github.com:karim-california/gitmap-v28.git ~/workspace/repos/gitmap-v28`).
   4. Build the executable binary from source (`cd cli && go build -o ~/.local/bin/gitmap .`).
   5. Self-deploy the binary to the machine:
      ```bash
@@ -126,11 +126,11 @@ Muse leverages `repo-cache/01-os-optimization/scripts/` and `repo-cache/17-muse-
 
 ### 5. Universal Public Prompt Gists
 Authoritative public GitHub Gists for multi-domain prompt architecture:
-- **Python Universal Prompt:** [`fd0953a5f2bfbbc91ae6e3666c5f7c37`](https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37)
-- **WordPress Universal Prompt:** [`11900295ef222d921bd646923fbcff3d`](https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d)
-- **Elementor Universal Prompt:** [`9ee32e9568d0afc4ee4c49c86bedb9e8`](https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8)
-- **Common Foundation Prompt:** [`9fe8c6fb25ab0e409a22e9c2624915da`](https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da)
-- **AI Memory Digest Prompt:** [`faa0881913e4029b36951828418f5316`](https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316)
+- **Python Universal Prompt:** [`fd0953a5f2bfbbc91ae6e3666c5f7c37`](https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37)
+- **WordPress Universal Prompt:** [`11900295ef222d921bd646923fbcff3d`](https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d)
+- **Elementor Universal Prompt:** [`9ee32e9568d0afc4ee4c49c86bedb9e8`](https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8)
+- **Common Foundation Prompt:** [`9fe8c6fb25ab0e409a22e9c2624915da`](https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da)
+- **AI Memory Digest Prompt:** [`faa0881913e4029b36951828418f5316`](https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316)
 
 ### 6. Muse Codebase Learning Invariant
 Muse must learn GitMap commands, LLM training workflows, and skills directly from the cloned codebase paths:

@@ -30,7 +30,7 @@ Operative subset for spec/19 implementers (full text in [`../03-error-manage/`](
 3. **Log context MUST include explicit file path + operation name** (per `mem://architecture/error-handling`). Format: `{file: "path/to/file.go", op: "Company.Create", err: <raw>}`.
 4. **Use the `apperror` package equivalent** in the implementer's stack. Wrap every error crossing a layer boundary; preserve the cause chain.
 5. **Never `String(caught)` — pass the raw error object through.** Stringification at the boundary is the loggers' job.
-6. **Error codes are cataloged in [`13-error-codes.md`](./13-error-codes.md);** the cross-tier envelope is defined in [`08-error-contract.md`](./08-error-contract.md) §2. The envelope is the sole wire shape.
+6. **Error codes are cataloged in [`13-error-codes.md`](./14-error-codes.md);** the cross-tier envelope is defined in [`08-error-contract.md`](./09-error-contract.md) §2. The envelope is the sole wire shape.
 
 **Conflict rule:** if any of the above conflicts with `08-error-contract.md`, **`02-spec/03-error-manage/` wins** for the rule itself; the envelope shape is owned by `08-§2`.
 
@@ -89,7 +89,7 @@ Full model has 6 tiers: Root, Settings, App, Session, Cache, Document. Spec/19 u
 | Cache | (reserved) | (reserved) | — | Unused in v1.0. |
 | Document | (reserved) | (reserved) | — | Unused in v1.0. |
 
-Authoritative tier mapping for spec/19: [`11-split-db-tier-reconciliation.md`](./11-split-db-tier-reconciliation.md) §5.
+Authoritative tier mapping for spec/19: [`11-split-db-tier-reconciliation.md`](./12-split-db-tier-reconciliation.md) §5.
 
 ### 4.2 Operative SQLite settings (per tier)
 
@@ -110,7 +110,7 @@ The RBAC adapter lives in the App tier per `mem://architecture/split-database`. 
 - Config seed file: `config.seed.json`. Categories block holds tunables (e.g. `Categories.MainWorker.Settings.WorkerJwtTtlSeconds`); Tables block holds reference rows.
 - **SemVer-merged via GORM at boot.** A category's `Version` controls migration order: bumping = forward migration on next boot.
 - **Defaults are authoritative** in the seed; runtime DB rows override only via explicit admin write. A literal AI MUST NOT hard-code defaults that already live in the seed.
-- Spec/19's seed payload is in [`15-tunable-constants.md`](./15-tunable-constants.md) §4 (current `MainWorker` category SemVer: **1.5.0**).
+- Spec/19's seed payload is in [`15-tunable-constants.md`](./16-tunable-constants.md) §4 (current `MainWorker` category SemVer: **1.5.0**).
 
 ### 5.2 Bump rules
 

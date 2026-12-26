@@ -151,7 +151,7 @@ esac
 if [[ "$shell_name" == "fish" ]]; then
     export_line="fish_add_path $dir"
 else
-    export_line="export PATH=\"$dir:\$PATH\""
+    export_line="export PATH=\"${dir}:\$PATH\""
 fi
 ```
 

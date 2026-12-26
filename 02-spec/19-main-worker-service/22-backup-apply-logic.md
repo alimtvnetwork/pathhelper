@@ -5,7 +5,7 @@
 **Created:** 2026-05-06
 **Status:** Authoritative (spec-only, per plan §Mode)
 **Resolves:** Phase 10 — what BE-1 (`21-backup-endpoints.md` §4) actually does **after** the sealed envelope is received.
-**Depends on:** [`19-incremental-backup-sync.md`](./19-incremental-backup-sync.md) §6 (envelope SQLite shape), [`20-backup-encryption-and-keys.md`](./20-backup-encryption-and-keys.md) §9 (decrypt path), [`21-backup-endpoints.md`](./21-backup-endpoints.md) §4, [`13-error-codes.md`](./13-error-codes.md), [`15-tunable-constants.md`](./15-tunable-constants.md).
+**Depends on:** [`19-incremental-backup-sync.md`](./20-incremental-backup-sync.md) §6 (envelope SQLite shape), [`20-backup-encryption-and-keys.md`](./21-backup-encryption-and-keys.md) §9 (decrypt path), [`21-backup-endpoints.md`](./21-backup-endpoints.md) §4, [`13-error-codes.md`](./14-error-codes.md), [`15-tunable-constants.md`](./16-tunable-constants.md).
 
 ---
 

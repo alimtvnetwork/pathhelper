@@ -283,11 +283,10 @@ Service layer NEVER prints to terminal. Only the boundary layer outputs.
 
 ## Integration with validate-guidelines.go
 
-```bash
-# Full validation including AppError return type enforcement
-go run linter-scripts/validate-guidelines.go --path . --max-lines 15
+Run full validation including `AppError` return type enforcement, or restrict to Go files with JSON output:
 
-# Go files only, JSON output
+```bash
+go run linter-scripts/validate-guidelines.go --path . --max-lines 15
 go run linter-scripts/validate-guidelines.go --path ./services --json
 ```
 

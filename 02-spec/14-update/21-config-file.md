@@ -100,7 +100,7 @@ func ConfigPath() string {
 
 ```json
 {
-  "deployPath": "E:\\bin-run",
+  "deployPath": "<install-dir>/bin-run",
   "repoPath": "<repo-root>",
   "updateChannel": "stable",
   "checkUpdatesOnStart": false,
@@ -165,7 +165,7 @@ func EnsureConfig() (*Config, error) {
 
 ## Integration with Deploy Path Resolution
 
-The config file provides **Tier 3** of the [Deploy Path Resolution](./02-deploy-path-resolution.md) strategy:
+The config file provides **Tier 3** of the [Deploy Path Resolution](./03-deploy-path-resolution.md) strategy:
 
 ```
 Priority 1: CLI flag (--deploy-path) → highest
@@ -196,10 +196,10 @@ The **user-level** `config.json` described here is different from the **project-
 
 ## Cross-References
 
-- [Deploy Path Resolution](./02-deploy-path-resolution.md) — Tier 3 uses config file defaults
-- [Self-Update Overview](./01-self-update-overview.md) — Source repo path from config
-- [Updater Binary](./19-updater-binary.md) — Reads repo and deploy path from config
-- [Install Scripts](./18-install-scripts.md) — May create initial config on install
+- [Deploy Path Resolution](./03-deploy-path-resolution.md) — Tier 3 uses config file defaults
+- [Self-Update Overview](./02-self-update-overview.md) — Source repo path from config
+- [Updater Binary](./20-updater-binary.md) — Reads repo and deploy path from config
+- [Install Scripts](./19-install-scripts.md) — May create initial config on install
 
 ---
 

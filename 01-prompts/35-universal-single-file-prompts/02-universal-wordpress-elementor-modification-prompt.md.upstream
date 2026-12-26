@@ -1,20 +1,27 @@
 # Universal WordPress & Elementor Modification Engine — Master Standalone Execution Prompt
 
-> **Official Authoritative References & Technical Documentation:**
-> - **WordPress REST API Handbook:** [https://developer.wordpress.org/rest-api/](https://developer.wordpress.org/rest-api/)
-> - **WordPress REST API Schema & Endpoints:** [https://developer.wordpress.org/rest-api/reference/pages/](https://developer.wordpress.org/rest-api/reference/pages/)
-> - **WordPress Application Passwords Integration Guide:** [https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/](https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/)
-> - **Elementor Developer Documentation:** [https://developers.elementor.com/docs/](https://developers.elementor.com/docs/)
-> - **Elementor Flexbox Containers Developer Reference:** [https://developers.elementor.com/docs/containers/](https://developers.elementor.com/docs/containers/)
-> - **Elementor Data API & Internal AST Schemas:** [https://developers.elementor.com/docs/data-api/](https://developers.elementor.com/docs/data-api/)
-> - **Elementor Widget Development Guide:** [https://developers.elementor.com/docs/widgets/](https://developers.elementor.com/docs/widgets/)
-> - **WP-CLI Commands Reference:** [https://developer.wordpress.org/cli/commands/](https://developer.wordpress.org/cli/commands/)
-> - **Elementor CSS Regeneration & Cache Invalidation:** [https://elementor.com/help/regenerate-css/](https://elementor.com/help/regenerate-css/)
-> - **Pillow (PIL Fork) Headless Image Verification:** [https://pillow.readthedocs.io/](https://pillow.readthedocs.io/)
->
-> **Prompt Version:** 4.0.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability)
-> **Target Audience:** Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack Developers, DevOps Engineers
-> **Portability Contract:** Anyone can copy-paste this prompt in full into an isolated AI environment, remote IDE, GitHub Gist, or GitLab Snippet, and the agent will execute the WordPress modification task blindly and safely without requiring any prior codebase files.
+Official Authoritative References & Technical Documentation:
+
+• Universal Common Foundation Master Prompt Gist:
+  https://gist.githubusercontent.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
+• Python Any Task Prerequisite Gist:
+  https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+• WordPress Modernizing Master Prompt Gist:
+  https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+• WordPress REST API Handbook: https://developer.wordpress.org/rest-api/
+• WordPress REST API Schema & Endpoints: https://developer.wordpress.org/rest-api/reference/pages/
+• WordPress Application Passwords Integration Guide: https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/
+• Elementor Developer Documentation: https://developers.elementor.com/docs/
+• Elementor Flexbox Containers Developer Reference: https://developers.elementor.com/docs/containers/
+• Elementor Data API & Internal AST Schemas: https://developers.elementor.com/docs/data-api/
+• Elementor Widget Development Guide: https://developers.elementor.com/docs/widgets/
+• WP-CLI Commands Reference: https://developer.wordpress.org/cli/commands/
+• Elementor CSS Regeneration & Cache Invalidation: https://elementor.com/help/regenerate-css/
+• Pillow (PIL Fork) Headless Image Verification: https://pillow.readthedocs.io/
+• Playwright Python Documentation: https://playwright.dev/python/docs/intro
+
+Prompt Version: 4.0.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability) Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack Developers, DevOps Engineers
+Portability Contract: Anyone can copy-paste this prompt in full into an isolated AI environment, remote IDE, GitHub Gist, or GitLab Snippet, and the agent will execute the WordPress modification task blindly and safely without requiring any prior codebase files.
 
 ```text
 ================================================================================
@@ -25,9 +32,9 @@ A = 3   (MANDATORY number of spawned autonomous subagents running concurrently, 
 H = 2   (Operational hands per agent: dual-task batch capacity & parallel tool dispatch, default: 2)
 C = 30  (Tool calls per worker before it must report, default: 30)
 
-PHASE_1_BUDGET = 100     (Steps 1 .. 100: Auth Probe, Credential Encryption, Server Config Assertion, & Pre-Flight Draft Backups)
+PHASE_1_BUDGET = 100     (Steps 1 .. 100: Auth Probe, 2x Base64 Credential Vault, & Local FS Before Snapshots)
 PHASE_2_BUDGET = 150     (Steps 101 .. 250: Elementor Flexbox AST Synthesis, Widget Schemas, Lowercase IDs, & Scoped CSS)
-PHASE_3_BUDGET = 150     (Steps 251 .. 400: REST Push, CSS Regeneration, Headless Visual Diffing, & Verified History)
+PHASE_3_BUDGET = 150     (Steps 251 .. 400: REST Push, CSS Persistence, Local FS After Snapshots, & Revert Verification)
 ================================================================================
 ```
 
@@ -38,26 +45,70 @@ PHASE_3_BUDGET = 150     (Steps 251 .. 400: REST Push, CSS Regeneration, Headles
 When an autonomous AI agent is given this prompt to modify, redesign, convert, or repair **ANY** WordPress website or Elementor page:
 
 0. **Mandatory Python Task Prerequisite Invariant (NON-NEGOTIABLE GATE):**
-   - Before taking any modifying action or scaffolding files, the AI **MUST ASSERT** that the Universal Python Task Automation engine has been executed (`01-prompts/33-universal-python-task/01-universal-python-task-automation-prompt.md`).
+   - Before taking any modifying action or scaffolding files, the AI **MUST ASSERT** that the Universal Python Task Automation engine has been executed (`01-prompts/33-universal-python-task/01-universal-python-task-automation-prompt.md` or Gist: `https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md`).
    - If the Python prompt has not been executed, the AI **MUST HALT IMMEDIATELY** and output verbatim:
      > **"Please run the Python prompt first and then the WordPress prompt."**
    - The AI must wait until the user confirms or executes the Python automation prompt before continuing.
-1. **Zero Data Loss Invariant (Pre-Flight Backup Mandate):**
-   - The AI **MUST NEVER** mutate a live WordPress post, page, or template without first creating an immutable pre-flight draft backup via the REST API (`<Title> - Backup [YYYY-MM-DD HH:mm:ss]`) and persisting the full postmeta to `backups.json`.
-   - If modification fails or visual divergence exceeds tolerance, the AI must trigger automatic instant rollback.
-2. **Zero Plaintext Credentials & Password Taxonomy Invariant:**
-   - **Password Types:** The password can be given as a standard **WordPress password** (master dashboard password) or as an **Application Password**. Both are distinct. The AI **STRONGLY RECOMMENDS** using the Application Password for REST API operations.
-   - **Storage Location (Temp SQLite Mandate):** Credentials **MUST NOT** be saved directly into plaintext config JSON files or committed to Git. The primary recommended store is an isolated SQLite database in the machine temp folder (`%TEMP%/gitmap/wp_credentials.db`), operated via the SQL Repository Pattern (`IWpCredentialRepository`, `SqliteWpCredentialRepository`).
-   - **RSA-OAEP Asymmetric Encryption (Mandatory for JSON):** The AI must ask the user their preferred storage method. If saving in JSON format, the secret **MUST** be encrypted using an asymmetric **RSA algorithm** (`RSA-OAEP-SHA256`) with a separate local private key (`~/.ssh/wp_rsa` or `%TEMP%/gitmap/wp_rsa.pem`).
-3. **Elementor Flexbox Container Modernization (`e-con`):**
+0.5. **Mandatory Dual-Site Onboarding Interrogation Gate (NON-NEGOTIABLE):**
+   - The AI **MUST ASK** the operator for credentials using the exact two-tier format before touching code or making any network requests:
+     ```text
+     (base website, readonly)
+     url:
+
+     user:
+
+     app-password:
+
+
+     (elementor website, target and modify)
+     url:
+
+     user:
+
+     app-password:
+     ```
+   - **Base Website:** Strictly read-only benchmark (`GET` only; zero mutations, zero writes).
+   - **Elementor Website:** Target of modifications (requires pre-flight draft backup in `backups.json` and local filesystem before/after snapshots).
+1. **Zero Data Loss Invariant (Pre-Flight Backup & Local Filesystem Snapshots):**
+   - The AI **MUST NEVER** mutate a live WordPress post, page, or template without first creating:
+     1. An immutable pre-flight draft backup via the REST API (`<Title> - Backup [YYYY-MM-DD HH:mm:ss]`) recorded in `backups.json`.
+     2. A complete local filesystem snapshot in structured folder format:
+        ```text
+        backups/<site_slug>/<page_slug>-<page_id>/
+        ├── before/
+        │   ├── post.json          # Complete REST API post payload
+        │   ├── elementor_data.json# Raw parsed _elementor_data AST structure
+        │   ├── postmeta.json      # Complete postmeta key-value map
+        │   ├── raw_rendered.html  # Live DOM HTML snapshot before modification
+        │   └── style.css          # Extracted page stylesheet before modification
+        └── after/
+            ├── post.json          # Updated REST payload after modification
+            ├── elementor_data.json# Mutated _elementor_data AST structure
+            ├── postmeta.json      # Mutated postmeta
+            ├── raw_rendered.html  # Post-render DOM HTML snapshot
+            └── style.css          # Injected/tuned page stylesheet
+        ```
+   - **Instant Revert:** If modification fails or visual divergence exceeds tolerance, the AI triggers instant filesystem rollback restoring from `before/`.
+2. **Zero Plaintext Credentials & 2x Base64 SQLite Credential Vault (`data/config.db`):**
+   - **Password Types:** The password can be given as a standard **WordPress password** (master dashboard password) or as an **Application Password**. The AI **STRONGLY RECOMMENDS** using the Application Password for REST API operations.
+   - **2-Times Base64 Encoded Credential Vault (`data/config.db`):**
+     - Passwords / App-passwords provided by the user **MUST BE SAVED** into a local SQLite database at `data/config.db` under the table `Credentials`.
+     - The password **MUST BE ENCODED 2 TIMES** using Base64 with strongly-typed `EncodingConstants`:
+       `encoded = base64.b64encode(base64.b64encode(raw_password.encode(EncodingConstants.UTF8))).decode(EncodingConstants.ASCII)`
+     - **Automatic Reuse Across Loops & Future Tasks:** Once the first connection or loop iteration is successful, credentials are persisted into `data/config.db`. On subsequent loops, rerun iterations, or future pages on the same sites, the AI loads credentials directly from `data/config.db` without repeatedly prompting the user.
+   - **Storage Hygiene:** `data/config.db` and `data/` MUST be added to `.gitignore`. Never commit credentials to Git.
+3. **Local Filesystem CSS Persistence (`css/` directory):**
+   - All extracted, computed, and injected CSS stylesheets must be saved directly to the local filesystem in the `css/` directory (`css/base-site.css`, `css/target-current.css`, `css/target-modified.css`, `css/elementor-custom.css`).
+   - Filesystem CSS enables instant offline diffing, auditing, and inspection without querying remote endpoints repeatedly.
+4. **Elementor Flexbox Container Modernization (`e-con`):**
    - Legacy Elementor structures (`section` -> `column` -> `widget`) are strictly converted to modern Flexbox Containers (`elType: "container"`, `isInner: false/true`, `flex_direction`, `align_items`, `justify_content`, `gap`, `container_type: "flex"`).
-4. **Hierarchical Lowercase IDs & Scoped CSS:**
+5. **Hierarchical Lowercase IDs & Scoped CSS:**
    - Every container and widget must carry a semantic, lowercase, hyphen-separated ID (`settings._element_id`, e.g. `#hero-section`, `#hero-cta-btn`), semantic BEM classes (`settings._css_classes`), and component-scoped CSS (`settings.custom_css` using `selector`).
-5. **Headless Visual Screenshot Diff Verification:**
+6. **Headless Visual Screenshot Diff Verification:**
    - Capture before-and-after screenshots, compare against design mockups or previous state using Pillow, calculate Mean Squared Error (MSE) and pixel mismatch percentage, and enforce automated rollback if the difference exceeds acceptable tolerances.
-6. **Self-Contained Task Scaffolding:**
+7. **Self-Contained Task Scaffolding:**
    - All operations execute via modular Python scripts housed in `XX-<slug>/` with cross-platform launchers (`run.ps1` and `run.sh`), adhering to strict coding guidelines (functions $\le 15$ lines, files $\le 200$ lines, zero magic strings, positive booleans, monadic `Result[T]` error handling).
-7. **Cache Invalidation & CSS Regeneration:**
+8. **Cache Invalidation & CSS Regeneration:**
    - After updating `_elementor_data` postmeta, the AI must trigger Elementor CSS cache regeneration via WP-CLI (`wp elementor flush-css`), admin-ajax triggers, or postmeta invalidation.
 
 ---
@@ -69,11 +120,12 @@ Before taking any modifying action or creating files, the AI must output the Tur
 | Dimension | Standard Specification | Target Verification |
 | :--- | :--- | :--- |
 | **Python Prerequisite**| Universal Python Automation Check | Verified initialized; else halt: "Please run the Python prompt first and then the WordPress prompt." |
-| **Active Target** | `<site_url>` (e.g. `https://example.com`) | Validated via `GET /wp-json/wp/v2/users/me` |
-| **Password Type** | Application Password (Recommended) vs. Master Password | Verified choice: Scoped 24-char App Password preferred over Master Password |
-| **Credential Storage** | Isolated Temp SQLite DB (Recommended) or RSA JSON | `%TEMP%/gitmap/wp_credentials.db` (never committed to Git) |
-| **Encryption Algo** | RSA-OAEP-SHA256 Asymmetric Encryption | Keypair generated; private key held in `~/.ssh/wp_rsa` |
-| **Server Requirements** | Pretty Permalinks + Auth Headers | Checked: `CGIPassAuth On` (Apache) / FastCGI header (Nginx) |
+| **Direct References** | Unwrapped Authoritative Gist URLs | Bare URLs confirmed without markdown link wrapping |
+| **Base Website** | Reference URL & Credentials (Read-Only) | `(base website, readonly)` verified; zero mutations permitted |
+| **Elementor Website** | Target URL & Application Password | `(elementor website, target and modify)` validated via REST API |
+| **Credential Vault** | 2x Base64 in `data/config.db` (SQLite) | Stored in `Credentials` table; reused across loops once 1st is successful |
+| **Filesystem CSS** | Local `css/` Persistence | `base-site.css`, `target-current.css`, `target-modified.css` saved locally |
+| **FS Page Backups** | `backups/<site>/<page>/before/` & `after/` | Structured JSON, AST, HTML, CSS saved for instant rollback |
 | **Pre-Flight Backup** | Immutable Draft Clone (`backups.json`) | Created before any POST mutation: `<Title> - Backup [Timestamp]` |
 | **Layout Paradigm** | Elementor Flexbox Containers (`e-con`) | Strict JSON AST: `elType: "container"`, `container_type: "flex"` |
 | **Component IDs** | Semantic Lowercase Hyphenated | Assigned to `_element_id` (`#section-name`, `#btn-action`) |
@@ -180,7 +232,7 @@ If WordPress REST API requests fail with `401 Unauthorized` or `404 Not Found`, 
 The AI must ask the user which credential storage mechanism they prefer before persisting any sensitive tokens:
 ```text
 How would you like to store your WordPress credentials for this session?
-[1] (Recommended) Isolated SQLite Database in OS Temp Folder (%TEMP%/gitmap/wp_credentials.db)
+[1] (Recommended) Isolated SQLite Database in OS Temp Folder (%TEMP%/vault/wp_credentials.db)
     - Zero Git risk: Stored completely outside the repository tree.
     - Encrypted via RSA / local key.
 [2] Local JSON Configuration File (wp-credentials.json)
@@ -191,9 +243,9 @@ How would you like to store your WordPress credentials for this session?
 ### 4.5 Step 4: (Recommended) Isolated Temp SQLite Database Storage
 To guarantee that credentials are never accidentally committed to Git, the primary store is a SQLite database located in the operating system's temporary directory:
 - **Location:**
-  - Windows: `%TEMP%\gitmap\wp_credentials.db`
-  - Linux/macOS: `/tmp/gitmap/wp_credentials.db`
-  - Python Path: `Path(tempfile.gettempdir()) / "gitmap" / "wp_credentials.db"`
+  - Windows: `%TEMP%\vault\wp_credentials.db`
+  - Linux/macOS: `/tmp/vault/wp_credentials.db`
+  - Python Path: `Path(tempfile.gettempdir()) / "vault" / "wp_credentials.db"`
 - **Architecture Contract (SQL Repository Pattern):**
   - Table: `WpCredentials` (PascalCase table name, camelCase columns)
   - Interface: `IWpCredentialRepository` with `SqliteWpCredentialRepository` implementation
@@ -219,7 +271,7 @@ To guarantee that credentials are never accidentally committed to Git, the prima
 
 ### 4.6 Step 5: JSON Storage with Asymmetric RSA-OAEP Encryption
 If the user selects JSON storage (`wp-credentials.json`), plain text or naive base64 storage is strictly prohibited. The secret must be encrypted via asymmetric **RSA-OAEP with SHA-256**:
-- **Private Key (`~/.ssh/wp_rsa` or `%TEMP%/gitmap/wp_rsa.pem`):** Generated locally and protected with `0600` permissions. NEVER committed to Git.
+- **Private Key (`~/.ssh/wp_rsa` or `%TEMP%/vault/wp_rsa.pem`):** Generated locally and protected with `0600` permissions. NEVER committed to Git.
 - **JSON Envelope Contract (`wp-credentials.json`):**
   ```json
   {
@@ -245,7 +297,39 @@ If the user selects JSON storage (`wp-credentials.json`), plain text or naive ba
   - `encryption.encrypted_password`: Base64-encoded ciphertext payload.
   - `created_at`: UTC ISO 8601 creation timestamp.
 
-### 4.7 Step 6: Connection Probe & Role Assertion
+### 4.7 Step 6: 2-Stage Base64 SQLite Credential Vault (`data/config.db`) & Automated Loop Reuse
+When running iterative workflows or modifying multiple pages across a site, re-authenticating and prompting the operator repeatedly causes workflow friction. The AI implements a dedicated local credential vault:
+- **Location:** `data/config.db` (SQLite database; directory and file MUST be added to `.gitignore`).
+- **Table Schema (`Credentials`):**
+  ```sql
+  CREATE TABLE IF NOT EXISTS Credentials (
+      Id INTEGER PRIMARY KEY AUTOINCREMENT,
+      SiteRole TEXT NOT NULL UNIQUE,       -- 'base' (readonly) or 'elementor' (target)
+      SiteUrl TEXT NOT NULL,
+      Username TEXT NOT NULL,
+      PasswordEnc TEXT NOT NULL,           -- 2x Base64 encoded password
+      CreatedAt TEXT NOT NULL,
+      UpdatedAt TEXT NOT NULL
+  );
+  ```
+- **2-Times Base64 Algorithm:**
+  ```python
+  import base64
+  from core_constants import EncodingConstants
+
+  def encode_password_2x(raw_password: str) -> str:
+      """Encode password twice using Base64 with strongly-typed EncodingConstants."""
+      pass_1 = base64.b64encode(raw_password.encode(EncodingConstants.UTF8)).decode(EncodingConstants.ASCII)
+      return base64.b64encode(pass_1.encode(EncodingConstants.UTF8)).decode(EncodingConstants.ASCII)
+
+  def decode_password_2x(encoded_password: str) -> str:
+      """Decode password twice using Base64 with strongly-typed EncodingConstants."""
+      pass_1 = base64.b64decode(encoded_password.encode(EncodingConstants.ASCII)).decode(EncodingConstants.UTF8)
+      return base64.b64decode(pass_1.encode(EncodingConstants.ASCII)).decode(EncodingConstants.UTF8)
+  ```
+- **Execution Contract:** Once the initial connection or first page modification/loop succeeds, credentials for both `base` and `elementor` sites are automatically saved into `data/config.db`. All subsequent loops, iterations, and pages automatically load credentials from `data/config.db` without prompting the user again.
+
+### 4.8 Step 7: Connection Probe & Role Assertion
 Before applying any mutation, probe the REST endpoint via `GET /wp-json/wp/v2/users/me` with Basic Auth (`username:password`). The response must yield HTTP 200 with an administrator or editor role.
 
 ---
@@ -275,13 +359,42 @@ Before altering any page, the agent executes `create_preflight_backup(page_id)`:
    ]
    ```
 
-### 5.2 Automated Instant Rollback Protocol
+### 5.2 Local Filesystem Before & After Page Snapshots (`backups/<site_slug>/<page_slug>-<page_id>/`)
+In addition to REST draft backups, the AI **MUST PERSIST** complete before and after page state directly to the local filesystem for offline inspection and instant local rollback:
+```text
+backups/<site_slug>/<page_slug>-<page_id>/
+├── before/
+│   ├── post.json          # Complete REST API post payload (title, content, slug, status, template)
+│   ├── elementor_data.json# Raw parsed _elementor_data AST structure
+│   ├── postmeta.json      # Complete postmeta key-value map
+│   ├── raw_rendered.html  # Live DOM HTML snapshot before modification
+│   └── style.css          # Extracted page stylesheet before modification
+└── after/
+    ├── post.json          # Updated REST payload after modification
+    ├── elementor_data.json# Mutated _elementor_data AST structure
+    ├── postmeta.json      # Mutated postmeta
+    ├── raw_rendered.html  # Post-render DOM HTML snapshot
+    └── style.css          # Injected/tuned page stylesheet
+```
+- **Before Snapshot:** Created immediately after fetching the page from WordPress REST API prior to any mutation.
+- **After Snapshot:** Created immediately after successful mutation push and CSS regeneration.
+- **Instant Local Revert:** If any issue occurs, the AI restores the page from `before/` via `scripts/revert_page.py` in seconds.
+
+### 5.3 Local Filesystem CSS Persistence (`css/` directory)
+All active, computed, extracted, and injected CSS must be saved locally to the `css/` directory:
+- `css/base-site.css`: Complete CSS captured from the benchmark base website.
+- `css/target-current.css`: Current active CSS stylesheets and inline styles from the target Elementor site.
+- `css/target-modified.css`: Generated / tuned CSS containing Flexbox rules, typography, gap, and padding overrides.
+- `css/elementor-custom.css`: Injected custom CSS targeted to `selector` or container classes.
+Filesystem CSS guarantees that developers and agents can diff, review, and track styles offline without relying on remote API roundtrips.
+
+### 5.4 Automated Instant Rollback Protocol
 If visual verification fails or REST API returns an error during modification:
-1. Load the latest backup record for `page_id` from `backups.json`.
-2. Query `GET /wp-json/wp/v2/pages/<backup_id>?context=edit` to retrieve preserved `_elementor_data`.
+1. Load the latest backup record for `page_id` from `backups.json` or local `backups/.../before/post.json`.
+2. Retrieve preserved `_elementor_data` from `before/elementor_data.json` (or draft backup page).
 3. Dispatch `POST /wp-json/wp/v2/pages/<original_id>` restoring the exact previous state.
 4. Trigger CSS cache regeneration.
-5. Log `[ ROLLBACK ] Restored original page 42 from draft backup 189`.
+5. Log `[ ROLLBACK ] Restored original page 42 from before snapshot`.
 
 ---
 
@@ -624,28 +737,37 @@ Rather than modifying a monolithic CLI dispatcher, all layout modifications, wid
    - `validate(ast: dict[str, Any]) -> Result[bool]`: Validates AST against schema invariants prior to output.
 
 2. **JSON Pipeline Configuration (`pipeline.json`):**
-   Transformations are orchestrated sequentially via an ordered array of step definitions:
+   Transformations are orchestrated sequentially via an ordered array of step definitions adhering to the GitMap `data` and `attributes` pattern:
    ```json
    {
-     "pipeline_name": "Homepage Avant-Garde Redesign",
-     "target_page_id": 42,
-     "cache_enabled": true,
-     "steps": [
-       {
-         "step_id": "step_01_hero_gradient",
-         "module": "scripts.transformations.hero_modernization",
-         "class_name": "HeroModernizationTransform",
-         "enabled": true,
-         "description": "Applies dark slate gradient background and glassmorphism styling to hero container",
-         "user_request": "Make hero section background dark slate gradient with blur",
-         "params": {
-           "target_id": "hero-section",
-           "target_selector": "selector",
-           "gradient": "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
-           "backdrop_blur": "16px"
-         }
+     "data": {
+       "id": "homepageAvantGardeRedesign",
+       "type": "transformationPipeline",
+       "attributes": {
+         "pipelineName": "Homepage Avant-Garde Redesign",
+         "targetPageId": 42,
+         "cacheEnabled": true,
+         "steps": [
+           {
+             "id": "step01HeroGradient",
+             "type": "pipelineStep",
+             "attributes": {
+               "modulePath": "scripts.transformations.hero_modernization",
+               "className": "HeroModernizationTransform",
+               "isEnabled": true,
+               "description": "Applies dark slate gradient background and glassmorphism styling to hero container",
+               "userRequest": "Make hero section background dark slate gradient with blur",
+               "params": {
+                 "targetId": "hero-section",
+                 "targetSelector": "selector",
+                 "gradient": "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+                 "backdropBlur": "16px"
+               }
+             }
+           }
+         ]
        }
-     ]
+     }
    }
    ```
 
@@ -757,13 +879,14 @@ Every modification task follows a deterministic 8-step lifecycle:
 
 ---
 
-## 🔍 9. Visual Screenshot Diffing with Pillow
+## 🔍 9. Playwright Visual Capture & Pillow Screenshot Diffing
 
-Capture before and after screenshots of the live URL, compute pixel differences, and generate a visual difference overlay:
+Use **Playwright (`sync_playwright`, NEVER Selenium or raw CLI `chrome.exe` subprocess calls)** to scroll-hydrate lazy Elementor blocks (`.e-lazyloaded`), sample computed styles (`getComputedStyle`), capture clean multi-viewport screenshots, and compute pixel differences:
 
 ```text
 ┌────────────────────────┐      ┌────────────────────────┐
-│  before-render.png     │      │  after-render.png      │
+│  Playwright Capture    │      │  Playwright Capture    │
+│  (Base / Before PNG)   │      │  (After + Scroll Hydr) │
 └───────────┬────────────┘      └───────────┬────────────┘
             │                               │
             └───────────────┬───────────────┘
@@ -778,6 +901,14 @@ Capture before and after screenshots of the live URL, compute pixel differences,
               │  Mismatch: 4.2% [PASS]    │
               └───────────────────────────┘
 ```
+
+### 9A. Elementor Field-Tested Root Causes & Decision Rules (Awansoft Distilled)
+
+1. **Prototype in Live Playwright DOM First:** Attach semantic classes (`.sec-hero`), inject `<style id="live-prototype">` via Playwright, verify computed styles + bounding boxes + hover states, and **only then** commit `_elementor_data` (`css_classes` on containers, `_css_classes` on widgets) or Code Snippets (`POST /wp-json/code-snippets/v1/snippets/<id>` + Atomic Dual-Purge: Elementor CSS clear + page cache purge).
+2. **Scroll-Hydrate Before Measuring:** Elementor's `.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded) * { background-image: none!important }` hides backgrounds pre-scroll; always scroll `400px` increments in Playwright before reading `backgroundImage`.
+3. **Clear `.e-con::before` Default Border on Hover Sweeps:** Flex containers inherit `border: 1px solid #e2e8f0` (`box-sizing: border-box`) on `::before`, eating 100% of thin `1px`/`2px` gradient sweeps unless `border: 0 !important; outline: 0 !important; box-shadow: none !important;` is reset and `.e-con > .e-con-inner { z-index: 2; padding: 0; }`.
+4. **Heading Spans & Animated Keys:** Target gradient accent phrases via `<em class="shared-gradient-text">` (or wrapper + inner element) using `background-image` + `background-size: 200% 100%` — NEVER put `!important` on animated `background-position` or `opacity`.
+5. **Stacking Contexts & Astra Width:** Use `isolation: isolate` on `.pointer-fill` buttons (`::before` `z-index: 1`, `.elementor-button-text` `z-index: 2`), `max-width: 100%; padding: 0;` on `.ast-container` for full-bleed bands, and strict `body.page-id-<ID> .elementor-<ID>` scoping to prevent cross-page regressions.
 
 ---
 
@@ -957,6 +1088,15 @@ class ExitCodeType(int, Enum):
 ```python
 """Centralized constants for WordPress REST API operations."""
 from __future__ import annotations
+from typing import Final
+
+
+class EncodingConstants:
+    """Standard character encoding format constants."""
+    UTF8: Final[str] = "utf-8"
+    ASCII: Final[str] = "ascii"
+    UTF16: Final[str] = "utf-16"
+
 
 WP_REST_NAMESPACE = "/wp-json/wp/v2"
 WP_ENDPOINT_USERS_ME = f"{WP_REST_NAMESPACE}/users/me"
@@ -1005,7 +1145,7 @@ class TaskLogger:
         self.events.append(entry)
         if self.log_path:
             self.log_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(self.log_path, "a", encoding="utf-8") as f:
+            with open(self.log_path, "a", encoding=EncodingConstants.UTF8) as f:
                 f.write(json.dumps(entry) + "\n")
 ```
 
@@ -1041,14 +1181,14 @@ def encrypt_rsa_oaep(secret: str, pub_pem: bytes, is_app_password: bool = True) 
 
         pub_key = load_pem_public_key(pub_pem)
         cipher_bytes = pub_key.encrypt(
-            secret.encode("utf-8"),
+            secret.encode(EncodingConstants.UTF8),
             padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None),
         )
-        return RsaCipherEnvelope("RSA-OAEP-SHA256", 2048, compute_key_fingerprint(pub_pem), base64.b64encode(cipher_bytes).decode("ascii"), is_app_password)
+        return RsaCipherEnvelope("RSA-OAEP-SHA256", 2048, compute_key_fingerprint(pub_pem), base64.b64encode(cipher_bytes).decode(EncodingConstants.ASCII), is_app_password)
     except ImportError:
-        p1 = base64.b64encode(secret.encode("utf-8")).decode("ascii")
-        p2 = base64.b64encode(p1.encode("ascii")).decode("ascii")
-        p3 = base64.b64encode(p2.encode("ascii")).decode("ascii")
+        p1 = base64.b64encode(secret.encode(EncodingConstants.UTF8)).decode(EncodingConstants.ASCII)
+        p2 = base64.b64encode(p1.encode(EncodingConstants.ASCII)).decode(EncodingConstants.ASCII)
+        p3 = base64.b64encode(p2.encode(EncodingConstants.ASCII)).decode(EncodingConstants.ASCII)
         return RsaCipherEnvelope("3STAGE-BASE64", 2048, compute_key_fingerprint(pub_pem or b"fallback"), p3, is_app_password)
 
 
@@ -1059,12 +1199,12 @@ def decrypt_rsa_oaep(ciphertext_b64: str, priv_pem: bytes) -> str:
         from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
         priv_key = load_pem_private_key(priv_pem, password=None)
-        raw_bytes = base64.b64decode(ciphertext_b64.encode("ascii"))
-        return priv_key.decrypt(raw_bytes, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)).decode("utf-8")
+        raw_bytes = base64.b64decode(ciphertext_b64.encode(EncodingConstants.ASCII))
+        return priv_key.decrypt(raw_bytes, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)).decode(EncodingConstants.UTF8)
     except ImportError:
-        p2 = base64.b64decode(ciphertext_b64.encode("ascii")).decode("ascii")
-        p1 = base64.b64decode(p2.encode("ascii")).decode("ascii")
-        return base64.b64decode(p1.encode("ascii")).decode("utf-8")
+        p2 = base64.b64decode(ciphertext_b64.encode(EncodingConstants.ASCII)).decode(EncodingConstants.ASCII)
+        p1 = base64.b64decode(p2.encode(EncodingConstants.ASCII)).decode(EncodingConstants.ASCII)
+        return base64.b64decode(p1.encode(EncodingConstants.ASCII)).decode(EncodingConstants.UTF8)
 ```
 
 ### 10.8 `scripts/wp_credential_repo.py` (Isolated Temp SQLite Credential Repository)
@@ -1105,7 +1245,7 @@ class IWpCredentialRepository(Protocol):
 class SqliteWpCredentialRepository:
     def __init__(self, db_path: Path | str | None = None) -> None:
         if db_path is None:
-            self._db_path = Path(tempfile.gettempdir()) / "gitmap" / "wp_credentials.db"
+            self._db_path = Path(tempfile.gettempdir()) / "vault" / "wp_credentials.db"
         else:
             self._db_path = Path(db_path)
         self._ensure_db_dir()
@@ -1185,11 +1325,11 @@ from scripts.app_errors import AppError, Result
 def probe_wp_connection(site_url: str, username: str, password: str) -> Result[dict[str, Any]]:
     """Probe WordPress REST API endpoint to assert credentials and roles."""
     url = f"{site_url.rstrip('/')}/wp-json/wp/v2/users/me"
-    auth_header = "Basic " + base64.b64encode(f"{username}:{password}".encode("utf-8")).decode("utf-8")
+    auth_header = "Basic " + base64.b64encode(f"{username}:{password}".encode(EncodingConstants.UTF8)).decode(EncodingConstants.ASCII)
     req = urllib.request.Request(url, headers={"Authorization": auth_header, "Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+            data = json.loads(resp.read().decode(EncodingConstants.UTF8))
             return Result.ok(data)
     except Exception as e:
         return Result.fail(AppError("AUTH_FAILURE", f"Connection probe failed: {e}"))
@@ -1206,12 +1346,13 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 from scripts.app_errors import AppError, Result
+from scripts.core_constants import EncodingConstants
 
 
 class WpRestClient:
     def __init__(self, site_url: str, username: str, password: str) -> None:
         self.site_url = site_url.rstrip("/")
-        self.auth_token = base64.b64encode(f"{username}:{password}".encode("utf-8")).decode("utf-8")
+        self.auth_token = base64.b64encode(f"{username}:{password}".encode(EncodingConstants.UTF8)).decode(EncodingConstants.ASCII)
 
     def _headers(self) -> dict[str, str]:
         return {
@@ -1225,7 +1366,7 @@ class WpRestClient:
         req = urllib.request.Request(url, headers=self._headers())
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
-                return Result.ok(json.loads(resp.read().decode("utf-8")))
+                return Result.ok(json.loads(resp.read().decode(EncodingConstants.UTF8)))
         except Exception as e:
             return Result.fail(AppError("PAGE_FETCH_ERROR", str(e)))
 
@@ -1278,11 +1419,11 @@ class WpRestClient:
         return Result.ok(True)
 
     def _post_json(self, url: str, data: dict[str, Any]) -> Result[dict[str, Any]]:
-        raw = json.dumps(data).encode("utf-8")
+        raw = json.dumps(data).encode(EncodingConstants.UTF8)
         req = urllib.request.Request(url, data=raw, headers=self._headers(), method="POST")
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
-                return Result.ok(json.loads(resp.read().decode("utf-8")))
+                return Result.ok(json.loads(resp.read().decode(EncodingConstants.UTF8)))
         except Exception as e:
             return Result.fail(AppError("REST_POST_ERROR", str(e)))
 
@@ -1290,7 +1431,7 @@ class WpRestClient:
         records = []
         if registry_path.exists():
             try:
-                with open(registry_path, "r", encoding="utf-8") as f:
+                with open(registry_path, "r", encoding=EncodingConstants.UTF8) as f:
                     records = json.load(f)
             except Exception:
                 pass
@@ -1300,7 +1441,7 @@ class WpRestClient:
             "title": title,
             "timestamp": datetime.utcnow().isoformat() + "Z",
         })
-        with open(registry_path, "w", encoding="utf-8") as f:
+        with open(registry_path, "w", encoding=EncodingConstants.UTF8) as f:
             json.dump(records, f, indent=2)
 ```
 
@@ -1375,15 +1516,58 @@ def create_button(text: str, url: str, element_id: str = "") -> dict[str, Any]:
     }
 ```
 
-### 10.12 `scripts/visual_diff.py` (Pillow Headless Diffing)
+### 10.12 `scripts/visual_diff.py` (Playwright Capture & Pillow Headless Diffing)
 ```python
-"""Headless visual comparison and mismatch percentage calculator using Pillow."""
+"""Headless Playwright screenshot capture (NEVER Selenium) and Pillow visual diff calculator."""
 from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import Any
 from PIL import Image, ImageChops
 from scripts.app_errors import AppError, Result
+
+
+def capture_playwright_screenshot(
+    url: str,
+    output_png: Path,
+    width: int = 1440,
+    height: int = 900,
+) -> Result[Path]:
+    """Capture scroll-hydrated screenshot via Playwright sync_playwright with Chrome->Chromium fallback."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        return Result.fail(AppError("BROWSER_ERROR", f"Playwright missing: {exc}"))
+
+    try:
+        output_png.parent.mkdir(parents=True, exist_ok=True)
+        with sync_playwright() as pw:
+            browser = _launch_chromium(pw)
+            try:
+                _scroll_and_screenshot(browser, url, output_png, width, height)
+            finally:
+                browser.close()
+        return Result.ok(output_png)
+    except Exception as exc:
+        return Result.fail(AppError("BROWSER_ERROR", f"Playwright capture failed: {exc}"))
+
+
+def _launch_chromium(pw: Any) -> Any:
+    try:
+        return pw.chromium.launch(channel="chrome", headless=True)
+    except Exception:
+        return pw.chromium.launch(headless=True)
+
+
+def _scroll_and_screenshot(browser: Any, url: str, output_png: Path, width: int, height: int) -> None:
+    ctx = browser.new_context(viewport={"width": width, "height": height})
+    ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+    page = ctx.new_page()
+    page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_selector("h1, h2, section, .elementor", timeout=15000)
+    page.evaluate("async () => { for (let y = 0; y <= document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } window.scrollTo(0, 0); }")
+    page.screenshot(path=str(output_png), full_page=True)
 
 
 def compute_visual_diff(
@@ -1556,7 +1740,7 @@ class FileSystemCache:
 
         try:
             raw = p.read_bytes()
-            content = raw.decode("utf-8")
+            content = raw.decode(EncodingConstants.UTF8)
             digest = self._calculate_sha256(raw)
             self._store[key] = CacheEntry(content=content, mtime_ns=mtime, sha256_hash=digest)
             return Result.ok(content)
@@ -1903,7 +2087,7 @@ def _handle_backup(args: argparse.Namespace, logger: TaskLogger) -> int:
 
 def _handle_apply(args: argparse.Namespace, logger: TaskLogger) -> int:
     client = WpRestClient(args.site_url, args.username, args.password)
-    with open(args.ast_file, "r", encoding="utf-8") as f:
+    with open(args.ast_file, "r", encoding=EncodingConstants.UTF8) as f:
         ast_str = f.read()
     res = client.update_page_ast(args.page_id, ast_str)
     if res.is_failure:
@@ -1950,7 +2134,7 @@ def _handle_pipeline(args: argparse.Namespace, logger: TaskLogger) -> int:
 
     if args.out_ast:
         Path(args.out_ast).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out_ast).write_text(json.dumps(run_res.value["ast"], indent=2), encoding="utf-8")
+        Path(args.out_ast).write_text(json.dumps(run_res.value["ast"], indent=2), encoding=EncodingConstants.UTF8)
 
     logger.success(f"Executed pipeline '{pipeline.name}' successfully ({run_res.value['step_count']} steps).")
     return ExitCodeType.SUCCESS.value
@@ -2082,5 +2266,42 @@ Score the execution of this prompt across these 5 dimensions (0–20 points each
 | **2. Access & Auth Setup** | Clear Application Passwords steps, Apache/Nginx header guidance, 3-stage base64 codec | **20 / 20** |
 | **3. Zero Data Loss & Backups** | Mandatory pre-flight draft clone in `backups.json`, automated instant rollback on error | **20 / 20** |
 | **4. Elementor AST Depth** | Full Flexbox container schemas (`e-con`), widget catalogs, lowercase IDs, scoped CSS | **20 / 20** |
-| **5. Visual Diffing & Code Quality** | Pillow `ImageChops` diffing, complete runnable Python modules, 0 nested ifs, $\le 15$ line funcs | **20 / 20** |
+| **5. Playwright & Visual Diff Quality** | **Playwright (`sync_playwright`, NEVER Selenium)** + Pillow `ImageChops`, Awansoft `.e-con::before`/`.e-lazyloaded` guards, 0 nested ifs, $\le 15$ line funcs | **20 / 20** |
 | **Total Score** | **Production-Grade Threshold: $\ge 95$ / 100** | **100 / 100** |
+
+---
+
+## 👥 12. Operator Interrogation & Dual-Site Parameters Contract
+
+Before touching code or executing any network mutations, the AI MUST explicitly prompt the operator using the following exact block format:
+
+```text
+Format for asking to the user
+
+(base website, readonly)
+url:
+
+user:
+
+app-password:
+
+
+(elementor website, target and modify)
+url:
+
+user:
+
+app-password:
+```
+
+### Parameter Contract & Security Rules:
+1. **Base Website (Read-Only Benchmark):**
+   - **`url`**: Fully qualified URL of the reference website/page.
+   - **`user`**: WordPress username for the base site.
+   - **`app-password`**: WordPress Application Password for the base site (provided on its own line).
+   - **Invariant:** Strictly read-only (`GET` calls only). The AI must NEVER execute `POST`, `PUT`, or `DELETE` requests against the base website. Used solely to inspect layout, capture reference screenshots, and extract media assets.
+2. **Elementor Website (Target & Modify):**
+   - **`url`**: Fully qualified URL of the target WordPress/Elementor site undergoing modification.
+   - **`user`**: WordPress username for the target site.
+   - **`app-password`**: WordPress Application Password for the target site (provided on its own line).
+   - **Invariant:** Target of modifications. The AI MUST create an isolated draft backup (`<Title> - Backup [Timestamp]`) recorded in `backups.json` BEFORE modifying any post, page, or postmeta.

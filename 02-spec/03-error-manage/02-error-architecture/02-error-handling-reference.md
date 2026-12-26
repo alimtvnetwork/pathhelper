@@ -205,7 +205,7 @@ Every AI agent modifying or creating Go code MUST ensure `*appfault.AppError` in
 - [ ] `/goal` **Top-Instruction Priority Mandate:** Preamble and top-level directives take absolute precedence as MUST FOLLOW over general guidelines.
 - [ ] `/goal` **Zero Swallowed Errors Policy:** Never discard errors (`_ = err`), use empty catch blocks, or return silent fallback dummy values.
 - [ ] `/goal` **Strict Golang Error Wrapping:** Every Go error (`err != nil`) MUST be wrapped with `appfault.Wrap(errType, err, message)` or `result.WrapFailure[T]`. Bare error returns are banned.
-- [ ] `/goal` **Relative Path Logging (`WithPath` / `WithFilePath`):** If an error involves a file or directory, attach the clean repository-relative path via `.WithPath(relativePath)` (TOTAL BAN on absolute paths or `file:///` URIs).
+- [ ] `/goal` **Relative Path Logging (`WithPath` / `WithFilePath`):** If an error involves a file or directory, attach the clean repository-relative path via `.WithPath(relativePath)` (TOTAL BAN on absolute paths or `file:` URIs).
 - [ ] `/goal` **Variable Logging (`WithVar` / `WithVars`):** Attach the variable name and value via `.WithVar("variableName", variableValue)`. Do NOT branch on error types with nested `if` statements — directly select the appropriate `errtype.Variation`.
 - [ ] `/goal` **Operation Context (`WithOp`):** Use `.WithOp("Package.Function")` to mark where the error originated.
 - [ ] `/goal` **HTTP Context (`WithStatusCode`, `WithEndpoint`):** Use `.WithStatusCode(int)` and `.WithEndpoint(url)` for networking errors.

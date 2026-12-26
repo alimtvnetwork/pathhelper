@@ -166,7 +166,7 @@ If running non-interactively (CI, scripts), fall back to the config file:
 **Windows default** (from `powershell.json`):
 ```json
 {
-  "deployPath": "E:\\bin-run"
+  "deployPath": "<install-dir>/bin-run"
 }
 ```
 
@@ -201,7 +201,7 @@ add_to_path() {
 
     for profile in "${profiles[@]}"; do
         if [[ -f "$profile" ]] && ! grep -q "$dir" "$profile"; then
-            echo "export PATH=\"$dir:\$PATH\"  # <binary>-path" >> "$profile"
+            echo "export PATH=\"${dir}:\$PATH\"  # <binary>-path" >> "$profile"
         fi
     done
 }

@@ -42,7 +42,7 @@ This specification sets out foundational, non-negotiable rules for authoring spe
 ## 3. Strict Relative Git Paths
 
 1. **Relative Paths Only:** Markdown links, images, cross-references, and code pointers must use paths relative to the repository root or the current file.
-2. **Total Ban on Absolute Paths:** Absolute filesystem paths (such as `C:\...`, `/Users/...`, `/home/...`) or `file:///` URIs are strictly forbidden.
+2. **Total Ban on Absolute Paths:** Absolute filesystem paths (such as `<drive>:/...`, `/Users/...`, `/home/...`) or `file:` + `///` URIs are strictly forbidden.
 
 ---
 
